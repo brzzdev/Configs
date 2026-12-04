@@ -1,4 +1,4 @@
---min-version 0.64.0
+--min-version 0.64.6
 --swiftversion 6.4
 --unknown-options error
 
@@ -132,6 +132,8 @@
 --rules preferForLoop
 
 --rules preferKeyPath
+
+--rules preferLazyMap
 
 --rules preferMinOverSorted
 
