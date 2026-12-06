@@ -235,3 +235,16 @@ custom_rules:
       - identifier
     message: "`String(format:)` always prints the C locale. Format user-facing numbers, durations and dates with `.formatted(…)` so they follow the user's region, and interpolate into `String(localized:)` rather than filling a format string. Where the output must stay locale-free, like a hex digest, disable this rule on that line with a comment saying why."
     severity: warning
+  # Paths are absolute, so a test directory is a letters-only component holding `Test`
+  # (Tests/, FooTests/, FooTestSupport/), which keeps hyphenated checkout folders out.
+  no_test_sleep:
+    name: "Test Sleep"
+    included: "/[A-Za-z]*Test[A-Za-z]*/"
+    regex: "\\b(?:Task|Thread)\\s*\\.\\s*sleep\\s*\\("
+    excluded_match_kinds:
+      - comment
+      - comment.url
+      - doccomment
+      - string
+    message: "Tests wait on events or a test clock, never real time. Wait for the event itself or advance a `TestClock`; a stub that must hang sleeps on an unadvanced `TestClock` with `clock.sleep(for:)`."
+    severity: error
