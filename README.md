@@ -14,8 +14,8 @@ Repository settings, applied with `gh`:
 
 Run `GitHub/apply.zsh <repo>` for `brzzdev/<repo>`, or pass `owner/repo`. Running it again brings a
 repo back in line: it updates the existing "Default" ruleset, keeping its required status checks,
-rather than adding a second one. Actions, secret scanning, and webhooks already match GitHub's
-defaults, so the script leaves them alone.
+rather than adding a second one. Actions settings, secrets, and secret scanning either match
+GitHub's defaults or vary per repo, so the script leaves them alone.
 
 Two steps stay manual:
 

@@ -3,7 +3,7 @@ set -euo pipefail
 
 if (( $# != 1 )); then
   print -u2 "usage: ${0:t} <repo | owner/repo>"
-  exit 64
+  exit 1
 fi
 
 repo=$1
@@ -32,7 +32,6 @@ if [[ -z $id ]]; then
   exit
 fi
 
-# Status checks vary per repo, so an update keeps the ones already required.
 existing=$(gh api "repos/$repo/rulesets/$id")
 jq --argjson existing "$existing" \
   '.rules += [$existing.rules[] | select(.type == "required_status_checks")]' "$ruleset" \
