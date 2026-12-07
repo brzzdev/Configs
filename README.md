@@ -2,6 +2,29 @@
 
 Starting configs to copy into new projects, one folder per platform.
 
+## GitHub
+
+Repository settings, applied with `gh`:
+
+- Issues on; projects, wiki, and discussions off.
+- Squash merging only, with the PR title and body as the commit message, plus auto-merge and
+  branch deletion on merge.
+- A "Default" ruleset (`ruleset.json`) on the default branch that blocks deletion and force pushes
+  and requires linear history and signed commits. Admins can bypass it only through a pull request.
+
+Run `GitHub/apply.zsh <repo>` for `brzzdev/<repo>`, or pass `owner/repo`. Running it again brings a
+repo back in line: it updates the existing "Default" ruleset, keeping its required status checks,
+rather than adding a second one. Actions, secret scanning, and webhooks already match GitHub's
+defaults, so the script leaves them alone.
+
+Two steps stay manual:
+
+1. Once the repo has CI, add a `required_status_checks` rule to the ruleset naming its check, such
+   as context `Test` from GitHub Actions (`integration_id` 15368), with
+   `strict_required_status_checks_policy: false`.
+2. If the Renovate GitHub App is limited to selected repositories, add the repo to it on GitHub. A
+   `gh` token can't read the app's installation.
+
 ## Swift
 
 SwiftFormat, SwiftLint and SwiftGen, installed with mise and wired up by `just tools`.
