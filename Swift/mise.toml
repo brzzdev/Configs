@@ -1,5 +1,5 @@
 [tools]
-just = "1.59.0"
+just = "1.60.0"
 "spm:kiliankoe/swift-outdated" = "latest"
 swiftformat = "latest"
 swiftgen = "latest"
