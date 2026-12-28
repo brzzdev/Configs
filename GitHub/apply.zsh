@@ -20,6 +20,7 @@ gh api --method PATCH "repos/$repo" --silent \
   -F has_issues=true \
   -F has_projects=false \
   -F has_wiki=false \
+  -f pull_request_creation_policy=collaborators_only \
   -f squash_merge_commit_message=PR_BODY \
   -f squash_merge_commit_title=PR_TITLE
 
