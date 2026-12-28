@@ -7,6 +7,7 @@ Starting configs to copy into new projects, one folder per platform.
 Repository settings, applied with `gh`:
 
 - Issues on; projects, wiki, and discussions off.
+- Only collaborators can open pull requests.
 - Squash merging only, with the PR title and body as the commit message, plus auto-merge and
   branch deletion on merge.
 - A "Default" ruleset (`ruleset.json`) on the default branch that blocks deletion and force pushes
