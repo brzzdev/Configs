@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  swift:
+    name: Swift
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: Swift
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          # A cached install would hold `latest` back for up to 30 days.
+          cache: false
+          install_args: swiftformat swiftlint
+          working_directory: Swift
+      - name: SwiftFormat config
+        run: echo 'let value = 1' | swiftformat stdin --lint --base-config swiftformat
+      # SwiftLint exits 0 after warning about an unknown rule or an invalid custom one.
+      - name: SwiftLint config
+        if: '!cancelled()'
+        run: |
+          swiftlint rules --config swiftlint.yml 2>&1 >/dev/null | tee "$RUNNER_TEMP/swiftlint.log"
+          test ! -s "$RUNNER_TEMP/swiftlint.log"
+      - name: Shell scripts
+        if: '!cancelled()'
+        run: shellcheck scripts/pre-commit scripts/*.sh
+      - name: Python script
+        if: '!cancelled()'
+        run: python3 -m py_compile scripts/git-format-staged
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: Web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          working_directory: Web
+      # Without it, Oxlint lints `node_modules` and hangs.
+      - name: Restore the ignore file's dot
+        run: mv gitignore .gitignore
+      - run: pnpm install
+      - run: just check
