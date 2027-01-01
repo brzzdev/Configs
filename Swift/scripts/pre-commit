@@ -1,3 +1,4 @@
+#!/bin/sh
 if ! SWIFTFORMAT_PATH=$(command -v swiftformat); then
     echo "Run 'just tools' to install dependencies"
     exit 1
