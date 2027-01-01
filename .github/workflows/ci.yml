@@ -28,11 +28,12 @@ jobs:
           install_args: just swiftformat swiftlint
           working_directory: Swift
       - name: SwiftFormat config
-        run: echo 'let value = 1' | swiftformat stdin --lint --base-config swiftformat
+        run: echo 'let value = 1' | swiftformat stdin --base-config swiftformat
+      # The dynamic `swiftlint` can't load on Ubuntu 26.04: realm/SwiftLint#6966.
       # SwiftLint exits 0 after warning about an unknown rule or an invalid custom one.
       - name: SwiftLint config
         if: '!cancelled()'
-        run: swiftlint rules --config swiftlint.yml 2>&1 >/dev/null | (! grep .)
+        run: swiftlint-static rules --config swiftlint.yml 2>&1 >/dev/null | (! grep .)
       - name: Justfile
         if: '!cancelled()'
         run: just --summary
@@ -65,5 +66,5 @@ jobs:
       - name: Lefthook config
         if: '!cancelled()'
         env:
-          LEFTHOOK_CONFIG: ${{ github.workspace }}/Web/lefthook.yml
+          LEFTHOOK_CONFIG: Web/lefthook.yml
         run: pnpm exec lefthook validate
