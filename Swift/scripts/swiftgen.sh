@@ -1,3 +1,4 @@
+#!/bin/sh
 export PATH="$PATH:$HOME/.local/share/mise/shims"
 if which swiftgen >/dev/null; then
   swiftgen
